@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+/* ───────── 設計系統 ─────────
+   紙張般的暖白底 + 墨色文字 + 黃銅色點綴，營造法律文件的沉穩質感。
+   顏色都定義成 CSS 變數，深色模式只要換變數值。 */
+
+:root {
+  --paper: #f7f5f0;
+  --surface: #ffffff;
+  --surface-muted: #efebe3;
+  --ink: #15181e;
+  --ink-soft: #3b404a;
+  --muted: #6b707b;
+  --line: #e2ddd2;
+  --line-strong: #cfc8b9;
+  --brass: #946f3c;
+  --brass-soft: #f1e8d8;
+  --primary: #15181e;
+  --primary-fg: #f7f5f0;
+
+  --risk-low: #2f6b4f;
+  --risk-low-bg: #e4efe8;
+  --risk-medium: #8a5a12;
+  --risk-medium-bg: #f6ead2;
+  --risk-high: #a3322e;
+  --risk-high-bg: #f7e1de;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0d0f13;
+    --surface: #15181e;
+    --surface-muted: #1c2028;
+    --ink: #ece8e0;
+    --ink-soft: #c9c5bd;
+    --muted: #979ca6;
+    --line: #272b34;
+    --line-strong: #3a3f4a;
+    --brass: #d1b07a;
+    --brass-soft: #2a2418;
+    --primary: #ece8e0;
+    --primary-fg: #15181e;
+
+    --risk-low: #8fcfa9;
+    --risk-low-bg: #16271e;
+    --risk-medium: #e3b866;
+    --risk-medium-bg: #2b2213;
+    --risk-high: #f0948d;
+    --risk-high-bg: #2f1716;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-brass: var(--brass);
+  --color-brass-soft: var(--brass-soft);
+  --color-primary: var(--primary);
+  --color-primary-fg: var(--primary-fg);
+  --color-risk-low: var(--risk-low);
+  --color-risk-low-bg: var(--risk-low-bg);
+  --color-risk-medium: var(--risk-medium);
+  --color-risk-medium-bg: var(--risk-medium-bg);
+  --color-risk-high: var(--risk-high);
+  --color-risk-high-bg: var(--risk-high-bg);
+
+  --font-sans: var(--font-geist-sans), "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --font-serif: var(--font-serif-tc), "Songti TC", "PMingLiU", serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --animate-rise: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "palt";
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--brass-soft);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
+
+/* 標題用襯線字，字距稍微收緊 */
+.font-display {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
+}
+
+/* 細緻的紙張格線背景，用在 hero 區塊 */
+.bg-ledger {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--line) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--line) 55%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 0%, black 30%, transparent 75%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
